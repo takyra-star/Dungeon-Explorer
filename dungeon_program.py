@@ -26,7 +26,7 @@ def load_game():
 
 
 
-def explore(health, gold, rooms, inventory,):
+def explore(health, gold, rooms, inventory):
 # ====================MONSTER ENCOUNTERS===============================================
     encounter = random.randint(1,10)
     if encounter == 1 or encounter == 2 or encounter == 3 or encounter == 4:
@@ -264,6 +264,7 @@ def main():
             print("You must survive 10 rooms to escape!")
 
         elif start_choice == 2:
+            print("test load")
             game_data = load_game()
 
             if game_data == None:
@@ -276,6 +277,12 @@ def main():
             rooms = game_data[4]
 
             print(f"Welcome back, {name}!")
+            if health <= 0:
+                print("You were defeated. Start a new game")
+                continue
+            if rooms >= 10:
+                print("CONGRATULATIONS! You escaped the dungeon! Start a new game")
+                continue
 
         elif start_choice == 3:
             print("Goodbye!")
@@ -296,11 +303,13 @@ def main():
                 health, gold, rooms, inventory = explore(health, gold, rooms, inventory)
                 if health <= 0:
                     print("GAME OVER! You have been defeated!")
+                    save_game(name, health, gold, inventory, rooms)
                     playing = False
                     break
 
                 elif rooms >= 10:
                     print("CONGRATULATIONS! You escaped the dungeon!")
+                    save_game(name, health, gold, inventory, rooms)
                     break
 #__________________Inventory_______________________________________________________________
             elif choice == 2:
