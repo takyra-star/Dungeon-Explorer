@@ -26,7 +26,7 @@ def load_game():
 
 
 
-def explore(health, gold, rooms, inventory):
+def explore(health, gold, rooms, inventory,):
 # ====================MONSTER ENCOUNTERS===============================================
     encounter = random.randint(1,10)
     if encounter == 1 or encounter == 2 or encounter == 3 or encounter == 4:
@@ -245,8 +245,10 @@ def main():
     gold = 0
     inventory = []
     rooms = 0
+
+    playing = True
     
-    while True:
+    while playing:
         start_screen()
         start_choice = int(input("Enter your choice: "))
 
@@ -289,21 +291,49 @@ def main():
             menu(name, health, gold, rooms)
 
             choice = int(input("Enter a choice: "))
-
+#__________________Explore_________________________________________________________________
             if choice == 1:
                 health, gold, rooms, inventory = explore(health, gold, rooms, inventory)
+                if health <= 0:
+                    print("GAME OVER! You have been defeated!")
+                    playing = False
+                    break
 
+                elif rooms >= 10:
+                    print("CONGRATULATIONS! You escaped the dungeon!")
+                    break
+#__________________Inventory_______________________________________________________________
             elif choice == 2:
-                print(inventory)
+                print("==== YOUR INVENTORY ====")
 
+                if len(inventory) == 0:
+                    print("Your inventory is empty.")
+                else:
+                    for item in inventory:
+                        print(item)
+#__________________Heal______________________________________________________________________
             elif choice == 3:
-                print("heal")
+                if "Healing Potion" in inventory:
+                    if health == 100:
+                        print("Your health is already full!")
+                    else:
+                        health += 25
 
+                        if health > 100:
+                            health = 100
+
+                        inventory.remove("Healing Potion")
+                        print("You used a Healing Potion!")
+                        print(f"Your health is now {health}.")
+                else:
+                    print("You don't have any healing potions!")
+#___________________Save_____________________________________________________________________
             elif choice == 4:
                 save_game(name, health, gold, inventory, rooms)
-
+#___________________Quit/Invalid_____________________________________________________________
             elif choice == 5:
                 print("Quitting...")
+                playing = False
                 break
 
             else:
