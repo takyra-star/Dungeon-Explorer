@@ -2,8 +2,8 @@ import random
 import pickle
 import os
 
-def save_game(name, health, gold, explored, inventory):
-    game_data = [name, health, gold, explored, inventory]
+def save_game(name, health, gold, inventory, rooms):
+    game_data = [name, health, gold, inventory, rooms]
 
     with open("dungeon_save.dat", "wb") as file:
         pickle.dump(game_data, file)
@@ -21,30 +21,201 @@ def load_game():
         print ("No saved game found")
         return None
 
-def explore(health, gold, goblin_health, skeleton_health, orc_health):
+
+
+
+
+
+def explore(health, gold, rooms, inventory):
+# ====================MONSTER ENCOUNTERS===============================================
     encounter = random.randint(1,10)
     if encounter == 1 or encounter == 2 or encounter == 3 or encounter == 4:
         monster = random.randint(1,3)
-        if monster == 1:
-            print ("A Goblin appears!")
-            print (f"Your Health: {health}")
-            print (f"Goblin Health: {goblin_health}")
-        elif monster == 2:
-            print ("A Skeleton appears!")
-            print (f"Your Health: {health}")
-            print (f"Skeleton Health: {skeleton_health}")
-        elif monster == 3:
-            print ("An Orc appears!")
-            print (f"Your Health: {health}")
-            print (f"Orc Health: {orc_health}")
         
+
+# _______________________Goblin____________________________________________
+        if monster == 1:
+            goblin_health = 20
+            
+            print ("A Goblin appears!")
+            while True:
+                print()
+                print (f"Your Health: {health}")
+                print (f"Goblin Health: {goblin_health}")
+                print ()
+                print ("1. Attack")
+                print ("2. Run Away")
+                choice = int(input("Enter your choice: "))
+                
+                # attacks
+                if choice == 1:
+                    player_damage = random.randint(8,15)
+                    print (f"You attack the Goblin for {player_damage} damage!")
+                    goblin_health -= player_damage
+                    if goblin_health <= 0:
+                        print("The Goblin has been defeated!")
+                        print ("You earned 10 gold!")
+                        gold += 10
+                        rooms += 1
+                        break
+                    else:
+                        goblin_damage = random.randint(3,8)
+                        print (f"The Goblin attacks you! Dealing {goblin_damage} damage")
+                        health -= goblin_damage
+                        # player health check
+                        if health < 0:
+                            health = 0
+                        if health == 0:
+                            print("You have been defeated!")
+                            break
+                        
+                # escapes
+                elif choice == 2:
+                    escape = random.randint (1,2)
+                    if escape == 1:
+                        print ("You escaped succefully and cleared the room!")
+                        rooms += 1
+                        break
+                    else:
+                        goblin_damage = random.randint(3,8)
+                        print (f"Esacpe failed! The Goblin attacks and deals {goblin_damage} damage")
+                        health -= goblin_damage
+                        # player health check
+                        if health < 0:
+                            health = 0
+                        if health == 0:
+                            print("You have been defeated!")
+                            break
+                else:
+                    print ("Invalid entry.")
+                    
+#___________________________Skeleton_______________________________________________________    
+        elif monster == 2:
+            skeleton_health = 30
+            print ("A Skeleton appears!")
+            while True:
+                print()
+                print (f"Your Health: {health}")
+                print (f"Skeleton Health: {skeleton_health}")
+                print ()
+                print ("1. Attack")
+                print ("2. Run Away")
+                choice = int(input("Enter your choice: "))
+                
+                # attacks
+                if choice == 1:
+                    player_damage = random.randint(8,15)
+                    print (f"You attack the Skeleton for {player_damage} damage!")
+                    skeleton_health -= player_damage
+                    if skeleton_health <= 0:
+                        print("The Skeleton has been defeated!")
+                        print ("You earned 10 gold!")
+                        gold += 10
+                        rooms += 1
+                        break
+                    else:
+                        skeleton_damage = random.randint(5,10)
+                        print (f"The Skeleton attacks you! Dealing {skeleton_damage} damage")
+                        health -= skeleton_damage
+                        # player health check
+                        if health < 0:
+                            health = 0
+                        if health == 0:
+                            print("You have been defeated!")
+                            break
+                        
+                # escapes
+                elif choice == 2:
+                    escape = random.randint (1,2)
+                    if escape == 1:
+                        print ("You escaped succefully and cleared the room!")
+                        rooms += 1
+                        break
+                    else:
+                        skeleton_damage = random.randint(5,10)
+                        print (f"Esacpe failed! The Skeleton attacks and deals {skeleton_damage} damage")
+                        health -= skeleton_damage
+                        # player health check
+                        if health < 0:
+                            health = 0
+                        if health == 0:
+                            print("You have been defeated!")
+                            break
+                else:
+                    print ("Invalid entry.")
+
+#_____________________________Orc______________________________________________________________
+        elif monster == 3:
+            orc_health = 40
+            print ("An Orc appears!")
+            while True:
+                print()
+                print (f"Your Health: {health}")
+                print (f"Orc Health: {orc_health}")
+                print ()
+                print ("1. Attack")
+                print ("2. Run Away")
+                choice = int(input("Enter your choice: "))
+                
+                # attacks
+                if choice == 1:
+                    player_damage = random.randint(8,15)
+                    print (f"You attack the Orc for {player_damage} damage!")
+                    orc_health -= player_damage
+                    if orc_health <= 0:
+                        print("The Orc has been defeated!")
+                        print ("You earned 10 gold!")
+                        gold += 10
+                        rooms += 1
+                        break
+                    else:
+                        orc_damage = random.randint(7,12)
+                        print (f"The Orc attacks you! Dealing {orc_damage} damage")
+                        health -= orc_damage
+                        # player health check
+                        if health < 0:
+                            health = 0
+                        if health == 0:
+                            print("You have been defeated!")
+                            break
+                        
+                # escapes
+                elif choice == 2:
+                    escape = random.randint (1,2)
+                    if escape == 1:
+                        print ("You escaped succefully and cleared the room!")
+                        rooms += 1
+                        break
+                    else:
+                        orc_damage = random.randint(7,12)
+                        print (f"Esacpe failed! The Orc attacks and deals {orc_damage} damage")
+                        health -= orc_damage
+                        # player health check
+                        if health < 0:
+                            health = 0
+                        if health == 0:
+                            print("You have been defeated!")
+                            break
+                else:
+                    print ("Invalid entry.")
+
+#=====================TREASURE ENCOUNTER==========================================================
     elif encounter == 5 or encounter == 6 or encounter == 7:
-        print ("treasure")
+        treasure = random.randint (10,30)
+        print (f"You found a treasure chest with {treasure} gold!")
+        gold += treasure
+        rooms += 1
+#======================POTION ENCOUNTER=============================================================
     elif encounter == 8 or encounter == 9:
-        print ("healing potion")
+        print (f"You found a healing potion!")
+        inventory.append("Healing Potion")
+        rooms += 1
+#=========================EMPTY ROOM ENCOUNTER=====================================================
     elif encounter == 10:
-        print ("empty room")
-    
+        print ("The room is empty.")
+        rooms += 1
+
+    return health, gold, rooms, inventory
 
 
 def start_screen():
@@ -53,12 +224,12 @@ def start_screen():
     print ("2. Load Game")
     print ("3. Exit")
 
-def menu(name,health,gold,explored):
+def menu(name,health,gold,rooms):
     print ("==== MAIN MENU ====")
     print (f"Player: {name}")
     print (f"Health: {health}")
     print (f"Gold: {gold}")
-    print (f"Rooms Explored: {explored}/10")
+    print (f"Rooms Explored: {rooms}/10")
     print ()
     print ("1. Explore Next Room")
     print ("2. View Inventory")
@@ -72,12 +243,8 @@ def main():
     # Start Player Variables
     health = 100
     gold = 0
-    explored = 0
     inventory = []
-    # Monster start health
-    goblin_health = 20
-    skeleton_health = 30
-    orc_health = 40
+    rooms = 0
     
     while True:
         start_screen()
@@ -88,7 +255,7 @@ def main():
 
             health = 100
             gold = 0
-            explored = 0
+            rooms = 0
             inventory = []
 
             print(f"Welcome to Dungeon Explorer, {name}!")
@@ -103,8 +270,8 @@ def main():
             name = game_data[0]
             health = game_data[1]
             gold = game_data[2]
-            explored = game_data[3]
-            inventory = game_data[4]
+            inventory = game_data[3]
+            rooms = game_data[4]
 
             print(f"Welcome back, {name}!")
 
@@ -119,22 +286,21 @@ def main():
         # Main game loop
         while True:
             print()
-            menu(name, health, gold, explored)
+            menu(name, health, gold, rooms)
 
             choice = int(input("Enter a choice: "))
 
             if choice == 1:
-                gold = explore(health, gold, goblin_health,
-                               skeleton_health, orc_health)
+                health, gold, rooms, inventory = explore(health, gold, rooms, inventory)
 
             elif choice == 2:
-                print("inventory")
+                print(inventory)
 
             elif choice == 3:
                 print("heal")
 
             elif choice == 4:
-                save_game(name, health, gold, explored, inventory)
+                save_game(name, health, gold, inventory, rooms)
 
             elif choice == 5:
                 print("Quitting...")
